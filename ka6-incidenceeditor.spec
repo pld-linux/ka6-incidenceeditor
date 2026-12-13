@@ -1,18 +1,18 @@
 #
 # Conditional build:
 %bcond_with	tests		# build with tests
-%define		kdeappsver	26.08.3
+%define		kdeappsver	26.12.0
 %define		kframever	6.29.0
 %define		qtver		5.15.2
 %define		kaname		incidenceeditor
 Summary:	Incidence editor
 Name:		ka6-%{kaname}
-Version:	26.08.3
-Release:	2
+Version:	26.12.0
+Release:	1
 License:	GPL v2+/LGPL v2.1+
 Group:		X11/Libraries
 Source0:	https://download.kde.org/stable/release-service/%{kdeappsver}/src/%{kaname}-%{version}.tar.xz
-# Source0-md5:	3352ce575164318ae578cb8ed7eec05c
+# Source0-md5:	1a9d4a74cc12309e2d9498185d665c47
 URL:		http://www.kde.org/
 BuildRequires:	Qt6Core-devel >= %{qtver}
 BuildRequires:	Qt6Gui-devel >= 5.11.1
@@ -23,7 +23,6 @@ BuildRequires:	ka6-akonadi-devel >= %{kdeappsver}
 BuildRequires:	ka6-akonadi-mime-devel >= %{kdeappsver}
 BuildRequires:	ka6-calendarsupport-devel >= %{kdeappsver}
 BuildRequires:	ka6-eventviews-devel >= %{kdeappsver}
-BuildRequires:	ka6-kcalutils-devel >= %{kdeappsver}
 BuildRequires:	ka6-kldap-devel >= %{kdeappsver}
 BuildRequires:	ka6-kmailtransport-devel >= %{kdeappsver}
 BuildRequires:	ka6-libkdepim-devel >= %{kdeappsver}
@@ -96,8 +95,8 @@ rm -rf $RPM_BUILD_ROOT
 
 %files -f %{kaname}.lang
 %defattr(644,root,root,755)
-%{_libdir}/libKPim6IncidenceEditor.so.*.*
-%ghost %{_libdir}/libKPim6IncidenceEditor.so.6
+%{_libdir}/libKPim6IncidenceEditor.so.*.*.*
+%ghost %{_libdir}/libKPim6IncidenceEditor.so.6.9
 %{_datadir}/qlogging-categories6/incidenceeditor.categories
 %{_datadir}/qlogging-categories6/incidenceeditor.renamecategories
 
